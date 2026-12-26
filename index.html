@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a0a0c">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<title>نوته</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+  <h1>نوته</h1>
+  <p class="sub">اكتب الصنف والسعر، واطلع نوته للعميل في ثانية</p>
+</header>
+
+<main>
+  <section class="card form" aria-label="بيانات النوته">
+    <div class="field">
+      <label for="f-item">الصنف</label>
+      <input id="f-item" type="text" inputmode="text" placeholder="مثال: حديد خردة" autocomplete="off">
+    </div>
+    <div class="field">
+      <label for="f-price">السعر (ج.م)</label>
+      <input id="f-price" type="number" inputmode="decimal" min="0" step="any" placeholder="0">
+    </div>
+    <div class="field">
+      <label for="f-date">التاريخ</label>
+      <input id="f-date" type="date">
+    </div>
+    <div class="field">
+      <label for="f-client">اسم العميل <span class="opt">(اختياري)</span></label>
+      <input id="f-client" type="text" inputmode="text" placeholder="اسم العميل" autocomplete="off">
+    </div>
+  </section>
+
+  <section class="preview" aria-label="معاينة النوته">
+    <article class="note" id="noteCard">
+      <div class="note-bar"></div>
+      <div class="note-head">
+        <span class="note-title">نوته</span>
+        <span class="note-date" id="vDateHead">—</span>
+      </div>
+      <div class="note-body">
+        <div class="row">
+          <span class="lbl">الصنف</span>
+          <span class="val" id="vItem">—</span>
+        </div>
+        <div class="row" id="rowClient" hidden>
+          <span class="lbl">العميل</span>
+          <span class="val" id="vClient">—</span>
+        </div>
+      </div>
+      <div class="total">
+        <span class="total-lbl">الإجمالي</span>
+        <span class="total-val"><span id="vPrice">0</span> <span class="cur">ج.م</span></span>
+      </div>
+      <p class="note-thanks">شكراً لتعاملك معانا</p>
+    </article>
+  </section>
+
+  <div class="actions">
+    <button id="btn-save" class="btn primary" type="button">حفظ كصورة</button>
+    <button id="btn-print" class="btn" type="button">طباعة</button>
+    <button id="btn-store" class="btn ghost" type="button">حفظ في النوتات</button>
+  </div>
+  <p class="hint" id="toast" role="status" aria-live="polite"></p>
+
+  <section class="card saved" aria-label="النوتات المحفوظة">
+    <div class="saved-head">
+      <h2>النوتات المحفوظة</h2>
+      <span class="count" id="savedCount">0</span>
+    </div>
+    <ul id="savedList" class="saved-list"></ul>
+    <p class="empty" id="savedEmpty">لسه مفيش نوتات محفوظة. اكتب نوته واضغط «حفظ في النوتات».</p>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <p><a href="https://planet-software-eg.github.io/planet-software/" target="_blank" rel="noopener noreferrer">Developed by Planet Software</a></p>
+  <p dir="ltr">© 2026 Copyright</p>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
